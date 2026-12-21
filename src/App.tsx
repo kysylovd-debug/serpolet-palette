@@ -23,7 +23,7 @@ function readInitialPathFromUrl(): SelectionPath {
 
 function syncUrlCode(path: SelectionPath): void {
   const url = new URL(window.location.href);
-  if (path.length === 4) {
+  if (path.length === 5) {
     url.searchParams.set(
       'code',
       formatPaletteCode(path as CompleteSelectionPath),
@@ -41,10 +41,12 @@ function syncUrlCode(path: SelectionPath): void {
 export function App() {
   const [history, setHistory] = useState<SelectionPath>(readInitialPathFromUrl);
 
-  const isComplete = history.length === 4;
+  const isComplete = history.length === 5;
   const currentView: StepNumber | 'summary' = isComplete
     ? 'summary'
     : ((history.length + 1) as StepNumber);
+
+  const isStep1Light = history[0] !== undefined && history[0] <= 3;
 
   useEffect(() => {
     syncUrlCode(history);
@@ -52,7 +54,7 @@ export function App() {
 
   const handleSelect = useCallback((digit: ChoiceDigit) => {
     setHistory((prev) => {
-      if (prev.length >= 4) return prev;
+      if (prev.length >= 5) return prev;
       return [...prev, digit];
     });
   }, []);
@@ -139,6 +141,7 @@ export function App() {
           <StepView
             step={currentView as StepNumber}
             options={stepOptions}
+            isStep1Light={isStep1Light}
             onSelect={handleSelect}
           />
         )

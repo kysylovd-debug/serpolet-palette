@@ -40,13 +40,14 @@ export const COLOR_ROLES: readonly [
 
 /**
  * Les 5 grandes directions colorimétriques de l'étape 1 pour la brasserie Le Serpolet.
- * Nettement différenciées entre elles, chaleureuses, lisibles et conformes WCAG AA/AAA.
+ * - Options 1, 2, 3 : 3 univers distincts en fond clair + texte sombre.
+ * - Options 4, 5    : 2 univers distincts en fond sombre + texte clair (sans bleu).
  *
- * 1. Terre cuite & Lin       — Artisanale, chaleureuse
- * 2. Crème & Lie-de-Vin      — Bistrot, vignoble
- * 3. Sauge & Serpolet        — Végétale, herbacée
- * 4. Pierre & Ardoise        — Minérale, comptoir
- * 5. Nocturne & Laiton       — Brasserie du soir (fond sombre chaleureux)
+ * 1. Terre cuite & Lin        — Clair, artisanale et chaleureuse
+ * 2. Crème & Lie-de-Vin       — Clair, bistrot et vignoble
+ * 3. Sauge & Serpolet         — Clair, végétale et herbacée
+ * 4. Forêt & Sauge            — Sombre, pin profond et vert herbacé
+ * 5. Nocturne & Laiton        — Sombre, espresso et laiton doré
  */
 export const ROOT_PALETTES: RootPaletteTuple = [
   {
@@ -71,11 +72,11 @@ export const ROOT_PALETTES: RootPaletteTuple = [
     accent: '#346B43',
   },
   {
-    background: '#F1F4F8',
-    surface: '#DCE3EE',
-    text: '#182436',
-    secondary: '#4E6078',
-    accent: '#234C7A',
+    background: '#13261B',
+    surface: '#1F3B2B',
+    text: '#EEF3EC',
+    secondary: '#8FB09A',
+    accent: '#70B88A',
   },
   {
     background: '#1E1B18',

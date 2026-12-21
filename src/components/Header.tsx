@@ -2,7 +2,7 @@ import { ArrowLeft } from '@phosphor-icons/react';
 import type { StepNumber } from '../types/palette';
 
 export interface HeaderProps {
-  /** Étape courante (1 à 4) ou `'summary'` sur l'écran récapitulatif final. */
+  /** Étape courante (1 à 5) ou `'summary'` sur l'écran récapitulatif final. */
   readonly view: StepNumber | 'summary';
   /** Active le bouton Retour dès l'étape 2 et sur l'écran final. */
   readonly canGoBack: boolean;
@@ -10,16 +10,16 @@ export interface HeaderProps {
   readonly onBack: () => void;
 }
 
-const STEPS: readonly StepNumber[] = [1, 2, 3, 4];
+const STEPS: readonly StepNumber[] = [1, 2, 3, 4, 5];
 
 /**
  * En-tête compact, strictement neutre, affichant le titre, la progression
- * (4 segments plats) et le bouton Retour.
+ * (5 segments plats) et le bouton Retour.
  */
 export function Header({ view, canGoBack, onBack }: HeaderProps) {
-  const completedCount = view === 'summary' ? 4 : view;
+  const completedCount = view === 'summary' ? 5 : view;
   const stepLabel =
-    view === 'summary' ? 'Palette finale' : `Étape ${view} sur 4`;
+    view === 'summary' ? 'Palette finale' : `Étape ${view} sur 5`;
 
   return (
     <header
@@ -57,7 +57,7 @@ export function Header({ view, canGoBack, onBack }: HeaderProps) {
               {STEPS.map((step) => (
                 <span
                   key={step}
-                  className="block h-1.5 w-6"
+                  className="block h-1.5 w-5"
                   style={{
                     borderRadius: '2px',
                     backgroundColor:

@@ -10,11 +10,11 @@ import type { PaletteColors } from '../types/palette';
 import { PaletteSwatch } from './PaletteSwatch';
 
 export interface SummaryViewProps {
-  /** Code déterministe à 4 chiffres (ex. `2555`). */
+  /** Code déterministe à 5 chiffres (ex. `14231`). */
   readonly code: string;
   /** Palette finale exacte correspondant au code. */
   readonly palette: PaletteColors;
-  /** Revient à l'étape 4 pour ajuster uniquement le dernier choix. */
+  /** Revient à l'étape 5 pour ajuster uniquement la répartition des rôles. */
   readonly onBack: () => void;
   /** Réinitialise entièrement le questionnaire à l'étape 1. */
   readonly onRestart: () => void;
@@ -49,7 +49,7 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
 }
 
 /**
- * Écran récapitulatif final : présente le code à 4 chiffres en très grand format,
+ * Écran récapitulatif final : présente le code à 5 chiffres en très grand format,
  * le bouton de copie, la palette définitive avec ses codes HEX discrets, ainsi que
  * les actions Retour et Recommencer.
  */
@@ -76,7 +76,7 @@ export function SummaryView({
 
   return (
     <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center gap-8 px-4 py-8 sm:gap-10 sm:px-6 lg:px-8">
-      {/* Bloc code à 4 chiffres + copie en un clic */}
+      {/* Bloc code à 5 chiffres + copie en un clic */}
       <section
         className="flex flex-col items-start justify-between gap-6 border-b pb-8 sm:flex-row sm:items-end"
         style={{ borderColor: 'var(--ui-border)' }}
@@ -93,7 +93,7 @@ export function SummaryView({
             {code}
           </p>
           <p className="max-w-[52ch] pt-1 text-sm text-[var(--ui-text-secondary)]">
-            Copiez ce numéro à 4 chiffres et envoyez-le pour valider vos couleurs.
+            Copiez ce numéro à 5 chiffres et envoyez-le pour valider vos couleurs.
           </p>
         </div>
 

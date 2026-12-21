@@ -4,9 +4,9 @@ import type { ChoiceDigit, PaletteOption, StepNumber } from '../types/palette';
 import { PaletteSwatch } from './PaletteSwatch';
 
 export interface PaletteRowProps {
-  /** Option de palette (numéro 1 à 5 + 5 couleurs + indicateur de conservation). */
+  /** Option de palette (numéro 1 à 5 + 5 couleurs + indicateur/libellé optionnel). */
   readonly option: PaletteOption;
-  /** Étape courante (1 à 4), utilisée pour le libellé accessible. */
+  /** Étape courante (1 à 5), utilisée pour le libellé accessible. */
   readonly step: StepNumber;
   /** Callback appelé quand l'utilisateur sélectionne cette ligne. */
   readonly onSelect: (digit: ChoiceDigit) => void;
@@ -17,9 +17,9 @@ export interface PaletteRowProps {
  * à droite selon leur présence sur le site). État hover instantané, sans animation.
  */
 export function PaletteRow({ option, step, onSelect }: PaletteRowProps) {
-  const ariaLabel = option.isCurrentChoice
-    ? `Étape ${step}, choix ${option.digit} sur 5 — Palette actuelle (identique à l’étape précédente)`
-    : `Étape ${step}, choix ${option.digit} sur 5`;
+  const ariaLabel = option.badgeText
+    ? `Étape ${step} sur 5, choix ${option.digit} sur 5 — ${option.badgeText}`
+    : `Étape ${step} sur 5, choix ${option.digit} sur 5`;
 
   return (
     <button
@@ -30,7 +30,7 @@ export function PaletteRow({ option, step, onSelect }: PaletteRowProps) {
       style={{ borderRadius: 'var(--radius-row)' }}
     >
       {/* En-tête mobile / rail numéro desktop */}
-      <div className="flex w-full shrink-0 items-center justify-between gap-2 sm:w-32 sm:flex-col sm:items-start sm:justify-center sm:gap-1.5">
+      <div className="flex w-full shrink-0 items-center justify-between gap-2 sm:w-40 sm:flex-col sm:items-start sm:justify-center sm:gap-1.5">
         <span className="font-mono-tabular text-sm font-semibold leading-none text-[var(--ui-text-primary)] sm:text-base">
           {option.digit}
         </span>
@@ -45,10 +45,17 @@ export function PaletteRow({ option, step, onSelect }: PaletteRowProps) {
               color: 'var(--badge-fg)',
             }}
           >
-            Palette actuelle
+            {option.badgeText ?? 'Palette actuelle'}
+          </span>
+        ) : option.badgeText ? (
+          <span className="truncate text-[10px] font-medium leading-snug text-[var(--ui-text-secondary)] sm:whitespace-normal sm:text-[11px]">
+            {option.badgeText}
           </span>
         ) : (
-          <span className="hidden text-[11px] leading-tight text-transparent sm:block" aria-hidden="true">
+          <span
+            className="hidden text-[11px] leading-tight text-transparent sm:block"
+            aria-hidden="true"
+          >
             &nbsp;
           </span>
         )}

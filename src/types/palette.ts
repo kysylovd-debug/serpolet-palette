@@ -1,8 +1,8 @@
 /** Chiffre de sélection correspondant à la position verticale (1 = haut, 5 = bas). */
 export type ChoiceDigit = 1 | 2 | 3 | 4 | 5;
 
-/** Numéro de l'étape courante dans l'entonnoir de sélection (1 à 4). */
-export type StepNumber = 1 | 2 | 3 | 4;
+/** Numéro de l'étape courante dans l'entonnoir de sélection (1 à 5). */
+export type StepNumber = 1 | 2 | 3 | 4 | 5;
 
 /** Couleur hexadécimale normalisée au format `#RRGGBB` en majuscules. */
 export type HexColor = `#${string}`;
@@ -35,15 +35,18 @@ export interface PaletteColors {
 export interface PaletteOption {
   readonly digit: ChoiceDigit;
   readonly colors: PaletteColors;
-  /** Vrai uniquement pour le choix 1 des étapes 2, 3 et 4 (palette conservée à l'identique). */
+  /** Vrai uniquement pour le choix 1 des étapes 2, 3, 4 et 5 (palette conservée à l'identique). */
   readonly isCurrentChoice: boolean;
+  /** Étiquette courte et sobre (ex. `Palette actuelle` ou description d'une permutation à l'étape 5). */
+  readonly badgeText?: string;
 }
 
-/** Parcours partiel (0 à 4 choix effectués). */
+/** Parcours partiel (0 à 5 choix effectués). */
 export type SelectionPath = readonly ChoiceDigit[];
 
-/** Parcours complet (4 choix effectués, correspondant à un code à 4 chiffres). */
+/** Parcours complet (5 choix effectués, correspondant à un code à 5 chiffres). */
 export type CompleteSelectionPath = readonly [
+  ChoiceDigit,
   ChoiceDigit,
   ChoiceDigit,
   ChoiceDigit,
