@@ -1,0 +1,87 @@
+import type { ColorRoleMeta, RootPaletteTuple } from '../../types/palette';
+
+/**
+ * Ordre obligatoire des 5 couleurs d'une palette, de la plus présente sur le site
+ * (tout à gauche) à la plus ponctuelle (tout à droite).
+ */
+export const COLOR_ROLES: readonly [
+  ColorRoleMeta,
+  ColorRoleMeta,
+  ColorRoleMeta,
+  ColorRoleMeta,
+  ColorRoleMeta,
+] = [
+  {
+    key: 'background',
+    label: 'Fond principal',
+    description: 'Couleur dominante occupant la majorité de l’écran',
+  },
+  {
+    key: 'surface',
+    label: 'Cartes / Blocs',
+    description: 'Fonds secondaires, encadrés et blocs alternés',
+  },
+  {
+    key: 'text',
+    label: 'Texte principal',
+    description: 'Titres et paragraphes lisibles sur le fond principal',
+  },
+  {
+    key: 'secondary',
+    label: 'Contours / Secondaire',
+    description: 'Sous-titres, bordures d’images et filets séparateurs',
+  },
+  {
+    key: 'accent',
+    label: 'Boutons',
+    description: 'Boutons d’action et liens clés',
+  },
+] as const;
+
+/**
+ * Les 5 grandes directions colorimétriques de l'étape 1 pour la brasserie Le Serpolet.
+ * Nettement différenciées entre elles, chaleureuses, lisibles et conformes WCAG AA/AAA.
+ *
+ * 1. Terre cuite & Lin       — Artisanale, chaleureuse
+ * 2. Crème & Lie-de-Vin      — Bistrot, vignoble
+ * 3. Sauge & Serpolet        — Végétale, herbacée
+ * 4. Pierre & Ardoise        — Minérale, comptoir
+ * 5. Nocturne & Laiton       — Brasserie du soir (fond sombre chaleureux)
+ */
+export const ROOT_PALETTES: RootPaletteTuple = [
+  {
+    background: '#F6F0E6',
+    surface: '#E9DEC9',
+    text: '#2B1F17',
+    secondary: '#7B6150',
+    accent: '#AD4E2E',
+  },
+  {
+    background: '#F8F4F3',
+    surface: '#ECE1E0',
+    text: '#291A1F',
+    secondary: '#785B63',
+    accent: '#7E2438',
+  },
+  {
+    background: '#F1F5EC',
+    surface: '#DDE6D4',
+    text: '#1B2B1E',
+    secondary: '#526A56',
+    accent: '#346B43',
+  },
+  {
+    background: '#F1F4F8',
+    surface: '#DCE3EE',
+    text: '#182436',
+    secondary: '#4E6078',
+    accent: '#234C7A',
+  },
+  {
+    background: '#1E1B18',
+    surface: '#2D2823',
+    text: '#F2ECE2',
+    secondary: '#A69888',
+    accent: '#C98E4B',
+  },
+] as const;
