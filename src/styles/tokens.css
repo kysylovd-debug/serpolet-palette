@@ -74,4 +74,16 @@
   --btn-secondary-bg-hover: var(--neutral-50);
   --btn-secondary-border: var(--neutral-300);
   --btn-secondary-fg: var(--neutral-900);
+
+  /* ------------------------------------------------------------------------
+     4. Motion & Elevation Tokens (neutres, sans effet parasite)
+     ------------------------------------------------------------------------ */
+  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-hover: 170ms;
+  --duration-press: 80ms;
+  --duration-confirm-pop: 160ms;
+  --duration-enter: 180ms;
+
+  --shadow-row-hover: 0 4px 14px rgba(0, 0, 0, 0.055), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-row-selected: 0 2px 10px rgba(0, 0, 0, 0.06);
 }

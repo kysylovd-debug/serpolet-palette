@@ -75,7 +75,7 @@ export function SummaryView({
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center gap-8 px-4 py-8 sm:gap-10 sm:px-6 lg:px-8">
+    <main className="step-enter mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center gap-8 px-4 py-8 sm:gap-10 sm:px-6 lg:px-8">
       {/* Bloc code à 5 chiffres + copie en un clic */}
       <section
         className="flex flex-col items-start justify-between gap-6 border-b pb-8 sm:flex-row sm:items-end"

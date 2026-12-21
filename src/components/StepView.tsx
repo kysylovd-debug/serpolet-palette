@@ -1,5 +1,5 @@
 import type { ChoiceDigit, StepNumber, StepOptions } from '../types/palette';
-import { PaletteRow } from './PaletteRow';
+import { PaletteRow, type PaletteSelectionState } from './PaletteRow';
 
 export interface StepViewProps {
   /** Numéro de l'étape courante (1 à 5). */
@@ -8,6 +8,10 @@ export interface StepViewProps {
   readonly options: StepOptions;
   /** Indique si la direction choisie à l'étape 1 était claire (utile à l'étape 2). */
   readonly isStep1Light?: boolean;
+  /** Choix actuellement en cours de confirmation visuelle (`null` au repos). */
+  readonly pendingDigit: ChoiceDigit | null;
+  /** Vrai pendant toute la durée de la confirmation anti-double-clic. */
+  readonly isTransitioning: boolean;
   /** Callback invoqué au clic sur une palette. */
   readonly onSelect: (digit: ChoiceDigit) => void;
 }
@@ -37,10 +41,15 @@ export function StepView({
   step,
   options,
   isStep1Light = false,
+  pendingDigit,
+  isTransitioning,
   onSelect,
 }: StepViewProps) {
   return (
-    <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-3 px-4 py-3 sm:min-h-0 sm:px-6 sm:py-3.5 lg:px-8">
+    <main
+      key={step}
+      className="step-enter mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-3 px-4 py-3 sm:min-h-0 sm:px-6 sm:py-3.5 lg:px-8"
+    >
       <div className="flex shrink-0 items-baseline justify-between gap-4">
         <p className="text-sm font-medium text-[var(--ui-text-primary)] sm:text-[15px]">
           {getStepPrompt(step, isStep1Light)}
@@ -55,14 +64,25 @@ export function StepView({
         role="group"
         aria-label={`Choix de palettes — Étape ${step} sur 5`}
       >
-        {options.map((option) => (
-          <PaletteRow
-            key={`${step}-${option.digit}`}
-            option={option}
-            step={step}
-            onSelect={onSelect}
-          />
-        ))}
+        {options.map((option) => {
+          const selectionState: PaletteSelectionState =
+            pendingDigit === null
+              ? 'idle'
+              : pendingDigit === option.digit
+                ? 'selected'
+                : 'dimmed';
+
+          return (
+            <PaletteRow
+              key={`${step}-${option.digit}`}
+              option={option}
+              step={step}
+              selectionState={selectionState}
+              isTransitioning={isTransitioning}
+              onSelect={onSelect}
+            />
+          );
+        })}
       </div>
     </main>
   );

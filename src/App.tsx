@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import { StepView } from './components/StepView';
 import { SummaryView } from './components/SummaryView';
@@ -14,6 +14,9 @@ import type {
   SelectionPath,
   StepNumber,
 } from './types/palette';
+
+/** Durée de la confirmation visuelle avant le passage à l'étape suivante. */
+const CONFIRM_DURATION_MS = 280;
 
 function readInitialPathFromUrl(): SelectionPath {
   const params = new URLSearchParams(window.location.search);
@@ -40,7 +43,10 @@ function syncUrlCode(path: SelectionPath): void {
 
 export function App() {
   const [history, setHistory] = useState<SelectionPath>(readInitialPathFromUrl);
+  const [pendingDigit, setPendingDigit] = useState<ChoiceDigit | null>(null);
+  const transitionTimerRef = useRef<number | null>(null);
 
+  const isTransitioning = pendingDigit !== null;
   const isComplete = history.length === 5;
   const currentView: StepNumber | 'summary' = isComplete
     ? 'summary'
@@ -48,31 +54,60 @@ export function App() {
 
   const isStep1Light = history[0] !== undefined && history[0] <= 3;
 
+  const clearPendingTransition = useCallback(() => {
+    if (transitionTimerRef.current !== null) {
+      window.clearTimeout(transitionTimerRef.current);
+      transitionTimerRef.current = null;
+    }
+    setPendingDigit(null);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (transitionTimerRef.current !== null) {
+        window.clearTimeout(transitionTimerRef.current);
+        transitionTimerRef.current = null;
+      }
+    };
+  }, []);
+
   useEffect(() => {
     syncUrlCode(history);
   }, [history]);
 
-  const handleSelect = useCallback((digit: ChoiceDigit) => {
-    setHistory((prev) => {
-      if (prev.length >= 5) return prev;
-      return [...prev, digit];
-    });
-  }, []);
+  const handleSelect = useCallback(
+    (digit: ChoiceDigit) => {
+      if (transitionTimerRef.current !== null || history.length >= 5) return;
+
+      setPendingDigit(digit);
+      transitionTimerRef.current = window.setTimeout(() => {
+        transitionTimerRef.current = null;
+        setPendingDigit(null);
+        setHistory((prev) => {
+          if (prev.length >= 5) return prev;
+          return [...prev, digit];
+        });
+      }, CONFIRM_DURATION_MS);
+    },
+    [history.length],
+  );
 
   const handleBack = useCallback(() => {
+    clearPendingTransition();
     setHistory((prev) => {
       if (prev.length === 0) return prev;
       return prev.slice(0, prev.length - 1);
     });
-  }, []);
+  }, [clearPendingTransition]);
 
   const handleRestart = useCallback(() => {
+    clearPendingTransition();
     setHistory([]);
-  }, []);
+  }, [clearPendingTransition]);
 
-  // Raccourcis clavier 1–5 pour sélectionner rapidement une palette
+  // Raccourcis clavier 1–5 pour sélectionner rapidement une palette (verrouillés pendant la confirmation)
   useEffect(() => {
-    if (isComplete) return;
+    if (isComplete || isTransitioning) return;
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
@@ -99,7 +134,7 @@ export function App() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isComplete, handleSelect]);
+  }, [isComplete, isTransitioning, handleSelect]);
 
   const stepOptions = useMemo(() => {
     if (isComplete) return null;
@@ -142,6 +177,8 @@ export function App() {
             step={currentView as StepNumber}
             options={stepOptions}
             isStep1Light={isStep1Light}
+            pendingDigit={pendingDigit}
+            isTransitioning={isTransitioning}
             onSelect={handleSelect}
           />
         )

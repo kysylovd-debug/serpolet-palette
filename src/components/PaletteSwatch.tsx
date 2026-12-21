@@ -57,7 +57,7 @@ export function PaletteSwatch({
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-1.5">
       <div
-        className="h-14 w-full min-h-0 flex-1 sm:h-auto sm:min-h-[3.25rem]"
+        className="palette-swatch-box h-14 w-full min-h-0 flex-1 sm:h-auto sm:min-h-[3.25rem]"
         style={{
           backgroundColor: color,
           borderRadius: 'var(--radius-swatch)',

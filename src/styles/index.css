@@ -35,3 +35,180 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
+
+/* ==========================================================================
+   Micro-interactions sobres (fidélité colorimétrique stricte)
+   Aucun filtre (brightness/contrast/saturate) ni opacité réduite sur les
+   carrés de couleur d'une palette survolée ou sélectionnée.
+   ========================================================================== */
+
+@keyframes confirmPop {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes stepEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.confirm-pop {
+  animation: confirmPop var(--duration-confirm-pop) var(--ease-out-smooth) both;
+}
+
+.step-enter {
+  animation: stepEnter var(--duration-enter) var(--ease-out-smooth) both;
+}
+
+.palette-row {
+  background-color: var(--row-bg);
+  border-color: var(--row-border);
+  box-shadow: 0 0 0 0 transparent;
+  transition:
+    transform var(--duration-hover) var(--ease-out-smooth),
+    border-color var(--duration-hover) var(--ease-out-smooth),
+    background-color var(--duration-hover) var(--ease-out-smooth),
+    box-shadow var(--duration-hover) var(--ease-out-smooth),
+    opacity var(--duration-hover) var(--ease-out-smooth);
+}
+
+.palette-swatch-box {
+  transition: transform var(--duration-hover) var(--ease-out-smooth);
+}
+
+.palette-row-num {
+  background-color: var(--neutral-0);
+  border-color: var(--neutral-200);
+  color: var(--ui-text-primary);
+  transition:
+    background-color var(--duration-hover) var(--ease-out-smooth),
+    border-color var(--duration-hover) var(--ease-out-smooth),
+    color var(--duration-hover) var(--ease-out-smooth);
+}
+
+.palette-row-arrow {
+  color: var(--ui-text-disabled);
+  opacity: 0.45;
+  transform: translateX(0);
+  transition:
+    color var(--duration-hover) var(--ease-out-smooth),
+    opacity var(--duration-hover) var(--ease-out-smooth),
+    transform var(--duration-hover) var(--ease-out-smooth);
+}
+
+/* Survol desktop uniquement (évite les états collés sur tactile) */
+@media (hover: hover) and (pointer: fine) {
+  .palette-row[data-state='idle']:hover {
+    transform: translateY(-2px);
+    border-color: var(--row-border-hover);
+    background-color: var(--row-bg-hover);
+    box-shadow: var(--shadow-row-hover);
+  }
+
+  .palette-row[data-state='idle']:hover .palette-swatch-box {
+    transform: scale(1.015);
+  }
+
+  .palette-row[data-state='idle']:hover .palette-row-num {
+    background-color: var(--neutral-900);
+    border-color: var(--neutral-900);
+    color: var(--neutral-0);
+  }
+
+  .palette-row[data-state='idle']:hover .palette-row-arrow {
+    color: var(--ui-text-primary);
+    opacity: 1;
+    transform: translateX(4px);
+  }
+}
+
+/* Focus clavier aligné sur le survol desktop */
+.palette-row[data-state='idle']:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--row-border-hover);
+  background-color: var(--row-bg-hover);
+  box-shadow: var(--shadow-row-hover);
+}
+
+.palette-row[data-state='idle']:focus-visible .palette-swatch-box {
+  transform: scale(1.015);
+}
+
+.palette-row[data-state='idle']:focus-visible .palette-row-num {
+  background-color: var(--neutral-900);
+  border-color: var(--neutral-900);
+  color: var(--neutral-0);
+}
+
+.palette-row[data-state='idle']:focus-visible .palette-row-arrow {
+  color: var(--ui-text-primary);
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* Enfoncement tactile immédiat */
+.palette-row[data-state='idle']:active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: var(--duration-press);
+}
+
+/* Confirmation de la palette sélectionnée */
+.palette-row[data-state='selected'] {
+  border-color: var(--neutral-900);
+  background-color: var(--row-bg-hover);
+  box-shadow:
+    0 0 0 1px var(--neutral-900),
+    var(--shadow-row-selected);
+  transform: translateY(-1px) scale(1);
+  opacity: 1;
+  pointer-events: none;
+}
+
+.palette-row[data-state='selected'] .palette-row-num {
+  background-color: var(--neutral-900);
+  border-color: var(--neutral-900);
+  color: var(--neutral-0);
+}
+
+.palette-row[data-state='selected'] .palette-row-arrow {
+  color: var(--ui-text-primary);
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Retrait discret des 4 palettes non retenues pendant la confirmation */
+.palette-row[data-state='dimmed'] {
+  opacity: 0.4;
+  transform: scale(0.99);
+  pointer-events: none;
+}
+
+/* Respect strict de prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .palette-row,
+  .palette-swatch-box,
+  .palette-row-num,
+  .palette-row-arrow,
+  .confirm-pop,
+  .step-enter {
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .palette-row[data-state='dimmed'] {
+    opacity: 0.4;
+  }
+}
